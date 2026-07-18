@@ -19,11 +19,11 @@ import {
 } from '@/lib/bst';
 
 const NODE_STYLES: Record<NodeHighlight, string> = {
-  default: 'fill-blue-950 stroke-blue-500 text-blue-200',
-  visited: 'fill-yellow-950 stroke-yellow-400 text-yellow-200',
-  found: 'fill-green-950 stroke-green-400 text-green-200',
-  inserting: 'fill-cyan-950 stroke-cyan-400 text-cyan-200',
-  traversal: 'fill-violet-950 stroke-violet-400 text-violet-200',
+  default: "fill-white stroke-blue-600 text-blue-700",
+  visited: "fill-blue-100 stroke-blue-500 text-blue-700",
+  found: "fill-green-100 stroke-green-600 text-green-700",
+  inserting: "fill-blue-600 stroke-blue-700 text-white",
+  traversal: "fill-indigo-100 stroke-indigo-600 text-indigo-700",
 };
 
 const NODE_RADIUS = 22;
@@ -129,7 +129,7 @@ export default function TreeWorkspace() {
     <div className="min-h-screen bg-background text-foreground px-6 py-10">
       <div className="max-w-6xl mx-auto">
         <header className="mb-10">
-          <p className="text-cyan-400 text-sm font-semibold uppercase tracking-widest mb-2">
+          <p className="text-primary text-sm font-semibold uppercase tracking-widest mb-2">
             Module · Binary Search Tree
           </p>
           <h1 className="text-3xl font-bold text-foreground mb-2">BST Visualizer</h1>
@@ -139,7 +139,7 @@ export default function TreeWorkspace() {
         </header>
 
         {/* Tree canvas */}
-        <div className="bg-card border border-border rounded-2xl p-4 mb-6 overflow-x-auto">
+        <div className="bg-white rounded-3xl border shadow-sm p-8 mb-6 overflow-x-auto">
           {!root ? (
             <div className="flex flex-col items-center justify-center h-80 text-muted-foreground">
               <GitBranch size={40} className="mb-3 opacity-40" />
@@ -159,7 +159,7 @@ export default function TreeWorkspace() {
                   y1={edge.from.y}
                   x2={edge.to.x}
                   y2={edge.to.y}
-                  stroke="#334155"
+                  stroke="#94A3B8"
                   strokeWidth={2}
                   className="transition-all duration-300"
                 />
@@ -208,20 +208,20 @@ export default function TreeWorkspace() {
                 onChange={(e) => setInputValue(e.target.value)}
                 placeholder="e.g. 42"
                 disabled={animating}
-                className="bg-muted border border-border rounded-lg px-3 py-2 w-28 text-foreground focus:outline-none focus:border-cyan-500"
+                className="bg-white border border-border rounded-lg px-3 py-2 w-28 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
               />
             </div>
             <button
               onClick={handleInsert}
               disabled={animating}
-              className="flex items-center gap-2 bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-foreground px-4 py-2 rounded-lg font-semibold transition-colors"
+             className="bg-white border border-border rounded-lg px-3 py-2 w-28 text-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary"
             >
               Insert
             </button>
             <button
               onClick={handleSearch}
               disabled={animating}
-              className="flex items-center gap-2 bg-primary hover:bg-primary/90 disabled:opacity-50 text-foreground px-4 py-2 rounded-lg font-semibold transition-colors"
+              className="bg-primary hover:bg-primary/90 text-white px-4 py-2 rounded-lg font-semibold transition-colors"
             >
               <Search size={16} /> Search
             </button>
